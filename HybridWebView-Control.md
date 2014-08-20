@@ -1,15 +1,16 @@
 # HybridWebView Control
 
-The HybridWebView Control is part of the HybridWebApp.Toolkit project (or [NuGet package](https://www.nuget.org/packages/HybridWebApp.Toolkit/)) and is a simple way to begin integrating the HybridWebApp Framework into new projects.
+The HybridWebView Control is part of the HybridWebApp.Toolkit project and is a simple way to begin integrating the HybridWebApp Framework into new projects.
 
 ## Installation
 
 Add the package to a new Windows Phone 8, Windows Phone 8.1 or both the Phone and Windows projects within a Universal App project via NuGet.
 
-This can be done via the Package Manager Console using the command:
+This can be done via right-click on References or the Package Manager Console using the command:
 
 [Install-Package HybridWebApp.Toolkit](https://www.nuget.org/packages/HybridWebApp.Toolkit/)
 
+_If you're new to NuGet, there's some nice reading over [here](http://docs.nuget.org/docs/start-here/overview) to get you up to speed._
 ## Usage
 
 ### Basics
