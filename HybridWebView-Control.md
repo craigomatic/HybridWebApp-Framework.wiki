@@ -12,6 +12,7 @@ This can be done via the Package Manager Console using the command:
 
 ## Usage
 
+### Basics
 Open up the XAML for the page that will host the control. Usually this will be something like MainPage.xaml and add a reference to `xmlns:toolkit="using:HybridWebApp.Toolkit.Controls"` and the HybridWebView control in your XAML:
 ```xml
 <Page
@@ -35,7 +36,9 @@ Next, enter the **resolved** starting page for the website you want to manage. I
 <toolkit:HybridWebView WebUri="http://www.example.org" />
 ```
 
-At this point you'll now have an app that loads the specified website on load which isn't very interesting.
+At this point you'll now have an app that displays the specified website on load which isn't very interesting.
+
+###Custom Styles and JavaScript 
 
 Next, lets start customising the look and behaviour of this website by adding js and css to the project and instructing the HybridWebView control to load them.
 
@@ -46,21 +49,55 @@ This is as simple as creating two files within the project (lets call them app.j
 ```
 Styles added in the css file will be applied and JavaScript will be injected into the page when the website finishes loading.
 
-Handling the MessageReceived event off the HybridWebView control is important as this is where the messages from the website back to the host app will land:
+Add the following into your app.js file:
+
+```javascript
+app = {};
+app.doSomething = function() {
+    var myObj = {}
+    myObj.prop1 = "abc";
+    myObj.prop2 = "def";
+
+    var msg = {};
+    msg.payload = JSON.stringify(myObj);
+    msg.type = "mytype";
+
+    framework.scriptNotify(JSON.stringify(msg));
+}
+
+app.doSomething();
+```
+
+Then add an event handler to the MessageReceived event on the HybridWebView Control:
+
+```xml
+<toolkit:HybridWebView WebUri="http://www.example.org" MessageReceived="HybridWebView_MessageReceived" CssResourcePath="ms-appx:///www/css/app.css" JsResourcePath="ms-appx:///www/js/app.js"
+```
+This event is important as this is where the messages from the website back to the host app will land. 
+
+Add the following into your code-behind file and put a breakpoint inside the WebHost_MessageReceived event handler:
 
 ```csharp
+public class MyType
+{
+    public string Prop1 { get; set; }
+    public string Prop2 { get; set; }
+}
+
 private async void WebHost_MessageReceived(HybridWebView sender, ScriptMessage msg)
 {
     switch (msg.Type)
     {
-        case "myCustomMessageType":
+        case "mytype":
             {
-                var myCustomObject = JsonConvert.DeserializeObject<MyCustomObject>(msg.Payload);
+                var myTypeObj = JsonConvert.DeserializeObject<MyType>(msg.Payload);
                 break;
             }
     }
 }
 ```
+
+When you run the app your breakpoint should be hit and the object posted back from the website will be available for use!
 
 ## HybridWebView Members
 
