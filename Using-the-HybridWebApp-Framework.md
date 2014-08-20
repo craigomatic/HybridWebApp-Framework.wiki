@@ -1,0 +1,3 @@
+If you'd like to go lower level you can install the framework itself directly and bypass the controls. Note that you will need an implementation of IScriptInvoker and IBrowser which [BrowserWrapper](https://github.com/craigomatic/HybridWebApp-Framework/blob/master/src/HybridWebApp.Toolkit/BrowserWrapper.cs) from the toolkit conveniently implements for you.
+
+To install using NuGet: [Install-Package HybridWebApp.Framework](https://www.nuget.org/packages/HybridWebApp.Framework/)
