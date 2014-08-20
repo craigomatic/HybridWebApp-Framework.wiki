@@ -1,7 +1,21 @@
 # HybridWebApp-Framework
 
+A framework to make life easier when creating Hybrid WebApps with Windows Phone 8, Windows Phone 8.1 and Windows 8.1
+
 ## Getting Started
 
 [[Using the HybridWebApp Toolkit]] (recommended)
 
 [[Using the HybridWebApp Framework]]
+
+## Documentation
+
+[[Important note about Windows Phone 8.1 & Windows 8.1]]
+
+[[Facebook Login using native control]]
+
+[[Dynamic Layout Guidance (ie: CSS Media Queries)|Dynamic Layout Guidance]]
+
+[[System Media Transport Control integration]]
+
+
