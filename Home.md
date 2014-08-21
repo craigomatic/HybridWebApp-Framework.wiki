@@ -16,6 +16,6 @@ A framework to make life easier when creating Hybrid WebApps with Windows Phone 
 
 [[Dynamic Layout Guidance (ie: CSS Media Queries)|Dynamic Layout Guidance]]
 
-[[System Media Transport Control integration]]
+[[Background Audio (ie: System Media Transport Control integration)|Background Audio]]
 
 
