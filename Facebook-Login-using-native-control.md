@@ -2,21 +2,21 @@ If you've tried creating a Hybrid WebApp with a website using Facebook login, yo
 
 Fear not as there is a way to overcome this, broken down by platform below. 
 
-Note that this tutorial assumes you're using the [[HybridWebView Control]]. It also assumes that the website you're working with uses the [Facebook SDK for JavaScript](https://developers.facebook.com/docs/javascript)
+Note that this tutorial assumes you're using the [[HybridWebView Control]]. It also assumes that the website you're working with uses the [Facebook SDK for JavaScript](https://developers.facebook.com/docs/javascript).
 
 ## Windows 8.1 using WebAuthenticationBroker
 
-The steps:
+To be successful, we need to do the following:
 
 1. Add a mapping to the appropriate route, override window.open
-2. Handle the KnownMessageTypes.WindowOpen m.essage
+2. Handle the KnownMessageTypes.WindowOpen message
 3. Proxy the result of the authentication back to the website
 
 ### Step 1: Add a mapping to the appropriate route
-Add a handler for the Ready event on the HybridWebView control:
+Add a handler for the ```Ready``` event on the HybridWebView control:
 
 ```xml
-<toolkit:HybridWebView x:Name="WebHost" WebUri="http://www.example.org" MessageReceived="HybridWebView_MessageReceived" Ready="HybridWebView_Ready" />
+<toolkit:HybridWebView x:Name="WebHost" WebUri="http://www.example.org" Ready="HybridWebView_Ready" />
 ```
 In the code-behind, add the following to the HybridWebView_Ready handler:
 ```c#
@@ -26,5 +26,76 @@ private void HybridWebView_Ready(object sender, EventArgs e)
     {
         await WebHost.Interpreter.EvalAsync("framework.overrideWindowOpen();");
     });
+}
+```
+
+This will rewrite window.open and cause it to propagate a message back up to the host app.
+
+### Step 2: Handle the KnownMessageTypes.WindowOpen message
+
+Add a handler for the ```MessageReceived``` event on the HybridWebView control:
+
+```xml
+<toolkit:HybridWebView x:Name="WebHost" WebUri="http://www.example.org" Ready="HybridWebView_Ready" />
+```
+
+In the code-behind, add the following to the HybridWebView_MessageReceived handler:
+```c#
+private async void HybridWebView_MessageReceived(HybridWebView sender, ScriptMessage args)
+{
+    switch (args.Type)
+    {
+        case KnownMessageTypes.WindowOpen:
+            {
+                var navItem = await JsonConvert.DeserializeObjectAsync<NavItem>(args.Payload);
+
+                var windowOpenUri = new Uri(navItem.Href);
+
+                if (!windowOpenUri.OriginalString.StartsWith("https://www.facebook.com/dialog/oauth"))
+                {
+                    await Windows.System.Launcher.LaunchUriAsync(windowOpenUri);
+                }
+                else
+                {
+                    await _StartFacebookAuthFlow(windowOpenUri);
+                }
+
+                break;
+            }
+    }
+}
+```
+
+The above will check if it's a Facebook login request or something else. In the case it's something else, the URI is simply passed through to the Launcher which will open the default browser at that location.
+
+Next, we need to implement the _StartFacebookAuthFlow method which passes control over to the WebAuthenticationBroker to accept the user's credentials:
+
+```c#
+private async Task _StartFacebookAuthFlow(Uri requestUri)
+{
+    try
+    {
+        var appId = "<your_facebook_app_id>";
+        var callbackUri = new Uri("https://www.facebook.com/connect/login_success.html");
+        var newRequestUri = new Uri(string.Format("https://www.facebook.com/dialog/oauth?client_id={0}&redirect_uri={1}&display=popup&response_type=token", appId, callbackUri.ToString()));
+
+        var result = await WebAuthenticationBroker.AuthenticateAsync(WebAuthenticationOptions.None, newRequestUri, callbackUri);
+
+        if (result.ResponseStatus == WebAuthenticationStatus.UserCancel)
+        {
+            return;
+        }
+
+        var needle = "access_token=";
+        var tokenStartIndex = result.ResponseData.IndexOf(needle) + needle.Length;
+        var tokenEndIndex = result.ResponseData.IndexOf("&", tokenStartIndex);
+        var accessToken = result.ResponseData.Substring(tokenStartIndex, tokenEndIndex - tokenStartIndex);
+
+        await WebHost.Interpreter.EvalAsync(string.Format("app.fbLogin('{0}');", accessToken));
+    }
+    catch
+    {
+
+    }
 }
 ```
