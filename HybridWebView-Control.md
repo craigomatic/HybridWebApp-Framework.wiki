@@ -14,7 +14,19 @@ _If you're new to NuGet, there's some nice reading over [here](http://docs.nuget
 ## Usage
 
 ### Basics
-Open up the XAML for the page that will host the control. Usually this will be something like MainPage.xaml and add a reference to `xmlns:toolkit="using:HybridWebApp.Toolkit.Controls"` and the HybridWebView control in your XAML:
+Open up the XAML for the page that will host the control. Usually this will be something like MainPage.xaml and add a reference to the toolkit namespace:
+
+```xml
+xmlns:toolkit="using:HybridWebApp.Toolkit.Controls"
+``` 
+
+Next add the HybridWebView control into your XAML:
+
+```xml
+<toolkit:HybridWebView />
+```
+
+Your page should look similar to this:
 ```xml
 <Page
     x:Class="MyHybridWebApp.MainPage"
