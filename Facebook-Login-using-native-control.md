@@ -99,3 +99,23 @@ private async Task _StartFacebookAuthFlow(Uri requestUri)
     }
 }
 ```
+
+### Step 3: Proxy the result of the authentication back to the website
+
+This line from the previous step is our bridge back to the website:
+
+```c#
+await WebHost.Interpreter.EvalAsync(string.Format("app.fbLogin('{0}');", accessToken));
+```
+
+This step will typically require some investigation of what the website does with the access token from Facebook.
+
+In general, you'll need a proxy function to pass the access token back and complete the login:
+
+```javascript
+app.fbLogin = function(accessToken) {
+    //TODO: 
+}
+``` 
+
+The exact JS required to do this will vary by website and is outside of the scope of the docs.
