@@ -60,6 +60,8 @@ This is as simple as creating two files within the project (lets call them app.j
 ```xml
 <toolkit:HybridWebView CssResourcePath="ms-appx:///www/css/app.css" JsResourcePath="ms-appx:///www/js/app.js" />
 ```
+_Make sure to set the appropriate Build Action on the CSS and JS files. For most projects this will be **Content**._
+
 Styles added in the css file will be applied and JavaScript will be injected into the page when the website finishes loading.
 
 Add the following into your app.js file:
