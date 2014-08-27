@@ -8,6 +8,6 @@ An alternative approach is to inject an iFrame into the page and use changes to 
 await _Interpreter.LoadFrameworkAsync(WebToHostMessageChannel.IFrame);
 ```
 
-By loading the framework in this way, you can communicate again from the website back to the host app. 
+By loading the framework in this way, you can communicate again from the website back to the host app via [framework.scriptNotify(json)](https://github.com/craigomatic/HybridWebApp-Framework/blob/master/src/HybridWebApp.Framework/www/js/framework.js#L139). 
 
 The [[HybridWebView Control]] makes these messages simple to consume via the [MessageReceived](https://github.com/craigomatic/HybridWebApp-Framework/blob/master/src/HybridWebApp.Toolkit/Controls/HybridWebView.xaml.cs#L21) event.
