@@ -14,6 +14,8 @@ A framework to make life easier when creating Hybrid WebApps with Windows Phone 
 
 [[Facebook Login using native control]]
 
+[[Dynamic Native Menu Patterns]]
+
 [[Dynamic Layout Guidance (ie: CSS Media Queries)|Dynamic Layout Guidance]]
 
 [[Background Audio (ie: System Media Transport Control integration)|Background Audio]]
