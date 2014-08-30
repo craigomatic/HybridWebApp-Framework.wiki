@@ -14,7 +14,7 @@ A framework to make life easier when creating Hybrid WebApps with Windows Phone 
 
 [[Facebook Login using native control]]
 
-[[Dynamic Native Menu Patterns]]
+[[Dynamic Navigation Controls (ie: AppBar buttons)|Dynamic Navigation Controls]]
 
 [[Dynamic Layout Guidance (ie: CSS Media Queries)|Dynamic Layout Guidance]]
 
