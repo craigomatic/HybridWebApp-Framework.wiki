@@ -10,12 +10,30 @@ While this approach will vary for each website, the following is the general app
 
 If the website is written using a modern framework (ie: Backbone.js), you might be able to pull this information from one of the JS model objects available to you at runtime. If not, you'll need to process the DOM. This sample will focus on processing the DOM.
 
-In app.js:
+In app.js define the following function:
 
 ```javascript
 app.readMenu = function() {
-    
+    var structure = [];
+    var menuItems = document.querySelectorAll('.menu-item a');
+
+    for (var i = 0; i < menuItems.length; i++) {
+        var anchorItem = menuItems.item(i);
+
+        var navItem = {};
+        navItem.title = anchorItem.innerText;
+        navItem.href = anchorItem.href;
+        
+        structure.push(navItem);
+    }
+
+    var msg = {};
+    msg.type = 'menu';
+    msg.payload = JSON.stringify(structure);
+
+    framework.scriptNotify(JSON.stringify(msg));
 }
 ```
+_Note: This function is designed to retrieve the menu from the standard Wordpress TwentyFourteen theme. Other websites will require a derivative of the above._
 
 
