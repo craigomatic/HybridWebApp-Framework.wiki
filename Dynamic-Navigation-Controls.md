@@ -91,3 +91,6 @@ In ```app.css``` add the following style:
     display: none;
 }
 ```
+
+### Sample Code
+See the [Universal Apps](https://github.com/craigomatic/HybridWebApp-Framework/tree/master/samples/HybridWebApp.Universal) sample in the repository.
