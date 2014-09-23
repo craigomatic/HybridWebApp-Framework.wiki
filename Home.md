@@ -20,4 +20,6 @@ A framework to make life easier when creating Hybrid WebApps with Windows Phone 
 
 [[Background Audio (ie: System Media Transport Control integration)|Background Audio]]
 
+[[Single Page Apps (ie: websites built using AngularJS, Backbone.js or other SPA frameworks)|Single Page Apps]]
+
 
