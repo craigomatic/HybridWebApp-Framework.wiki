@@ -1,0 +1,1 @@
+See the [BackgroundAudioService](https://github.com/craigomatic/HybridWebApp-Framework/blob/master/src/HybridWebApp.Toolkit/Audio/BackgroundAudioService.cs) in the HybridWebApp.Toolkit project and the BackgroundAudio universal app sample.
