@@ -1,1 +1,3 @@
-See the [BackgroundAudioService](https://github.com/craigomatic/HybridWebApp-Framework/blob/master/src/HybridWebApp.Toolkit/Audio/BackgroundAudioService.cs) in the HybridWebApp.Toolkit project and the BackgroundAudio universal app sample.
+See the [BackgroundAudioService](https://github.com/craigomatic/HybridWebApp-Framework/blob/master/src/HybridWebApp.Toolkit/Audio/BackgroundAudioService.cs) in the HybridWebApp.Toolkit project and the [BackgroundAudio universal app sample](https://github.com/craigomatic/HybridWebApp-Framework/tree/master/samples/BackgroundAudio).
+
+In your own project, make sure the background audio capability in the package manifest is enabled.
