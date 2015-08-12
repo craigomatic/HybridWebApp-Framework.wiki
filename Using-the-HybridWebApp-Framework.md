@@ -51,7 +51,7 @@ In app.js:
     
     var msg = {};
     msg.type = 'something';
-    msg.payload = JSON.stringify(payload);
+    msg.payload = JSON.stringify(navItem);
 
     framework.scriptNotify(JSON.stringify(msg));
 }
