@@ -140,6 +140,18 @@ Image displayed on the offline overlay
 
 Width of the image displayed on the offline overlay
 
+**OfflineForegroundBrush**
+
+Foreground used on the offline overlay
+
+**OfflineTitle**
+
+Text used for the title displayed in the offline overlay. Defaults to "Navigation Failed."
+
+**OfflineSubtitle**
+
+Text used for the subtitle displayed in the offline overlay. Defaults to "Check your data connection then retry."
+
 **CssResourcePath**
 
 Path to the CSS resource file, ie: ms-appx:///www/css/app.css
