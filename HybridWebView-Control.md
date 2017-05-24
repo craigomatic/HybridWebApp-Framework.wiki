@@ -51,7 +51,7 @@ Next, enter the **resolved** starting page for the website you want to manage. I
 
 At this point you'll now have an app that displays the specified website on load which isn't very interesting.
 
-###Custom Styles and JavaScript 
+### Custom Styles and JavaScript 
 
 Next, lets start customising the look and behaviour of this website by adding js and css to the project and instructing the HybridWebView control to load them.
 
@@ -186,7 +186,7 @@ When true, the default offline overlay is displayed when navigation attempts fai
 
 **OpenOtherHostsExternal**
 
-When true, all requests do a host/path combination that differs from the WebUri will be opened in an external IE window
+When true, all requests with a host/path combination that differs from the WebUri will be opened in an external IE window
 
 **WebRoute**
 
